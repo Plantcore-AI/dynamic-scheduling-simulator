@@ -1,0 +1,285 @@
+{
+  "baselineVersion": "Week_2025-12-15_V3",
+  "lastSimulated": "2025-12-11T10:30:00Z",
+  "scenarios": {
+    "A": "FIFO 基准",
+    "B": "Route B 插单优化 + 缓冲"
+  },
+  "availableBaselines": ["Week_2025-12-15_V3", "Week_2025-12-08_V2", "Week_2025-12-01_V1"],
+  "timeHorizonOptions": ["3d", "5d", "7d", "10d"],
+  "kpis": {
+    "fifoMakespan": 360.8,
+    "rushMakespan": 338.4,
+    "impactPercent": -4.5,
+    "onTimeDelivery": {
+      "baseline": 0.89,
+      "rush": 0.95
+    },
+    "avgWait": {
+      "baseline": 2.62,
+      "rush": 2.31
+    },
+    "bottleneckQueue": {
+      "baseline": 9.4,
+      "rush": 6.8
+    },
+    "overtimeHours": {
+      "baseline": 12,
+      "rush": 8
+    },
+    "healthIndex": 0.78
+  },
+  "abTestSeries": [
+    {
+      "metric": "Makespan (h)",
+      "scenarioA": 360.8,
+      "scenarioB": 338.4,
+      "inverse": true,
+      "unit": "h"
+    },
+    {
+      "metric": "Avg Wait (h)",
+      "scenarioA": 2.62,
+      "scenarioB": 2.31,
+      "inverse": true,
+      "unit": "h"
+    },
+    {
+      "metric": "On-time Delivery",
+      "scenarioA": 0.89,
+      "scenarioB": 0.95,
+      "inverse": false,
+      "unit": "%"
+    },
+    {
+      "metric": "Impact Rate",
+      "scenarioA": 0,
+      "scenarioB": -0.045,
+      "inverse": true,
+      "unit": "%"
+    },
+    {
+      "metric": "Bottleneck Queue (h)",
+      "scenarioA": 9.4,
+      "scenarioB": 6.8,
+      "inverse": true,
+      "unit": "h"
+    },
+    {
+      "metric": "Overtime (h)",
+      "scenarioA": 12,
+      "scenarioB": 8,
+      "inverse": true,
+      "unit": "h"
+    }
+  ],
+  "resourceUtilization": [
+    { "resource": "L1 缝纫组", "scenarioA": 0.55, "scenarioB": 0.64 },
+    { "resource": "L2 缝纫组", "scenarioA": 0.79, "scenarioB": 0.93 },
+    { "resource": "L3 后道组", "scenarioA": 0.53, "scenarioB": 0.64 },
+    { "resource": "L4 整烫组", "scenarioA": 0.62, "scenarioB": 0.78 },
+    { "resource": "L5 包装组", "scenarioA": 0.44, "scenarioB": 0.55 },
+    { "resource": "QA 质检组", "scenarioA": 0.55, "scenarioB": 0.66 },
+    { "resource": "辅料/裁剪", "scenarioA": 0.29, "scenarioB": 0.44 },
+    { "resource": "外协组", "scenarioA": 0.2, "scenarioB": 0.32 }
+  ],
+  "impactOrders": [
+    {
+      "orderId": "REG-4410",
+      "originalDue": "2025-12-20",
+      "newDue": "2025-12-21",
+      "delayHours": 12,
+      "severity": "medium"
+    },
+    {
+      "orderId": "VIP-23019",
+      "originalDue": "2025-12-18",
+      "newDue": "2025-12-18",
+      "delayHours": 0,
+      "note": "保持准交，插单优先",
+      "severity": "low"
+    },
+    {
+      "orderId": "REG-9880",
+      "originalDue": "2025-12-22",
+      "newDue": "2025-12-22",
+      "delayHours": 0,
+      "severity": "low"
+    },
+    {
+      "orderId": "BULK-7721",
+      "originalDue": "2025-12-24",
+      "newDue": "2025-12-25",
+      "delayHours": 24,
+      "note": "让位于 VIP 插单",
+      "severity": "high"
+    },
+    {
+      "orderId": "VIP-23105",
+      "originalDue": "2025-12-19",
+      "newDue": "2025-12-19",
+      "delayHours": 0,
+      "note": "优先保障",
+      "severity": "low"
+    },
+    {
+      "orderId": "REG-5523",
+      "originalDue": "2025-12-23",
+      "newDue": "2025-12-23",
+      "delayHours": 0,
+      "severity": "low"
+    }
+  ],
+  "impactReport": [
+    {
+      "orderId": "REG-4410",
+      "originalDue": "2025-12-20",
+      "newDue": "2025-12-21",
+      "delayHours": 12,
+      "note": "受 L2 瓶颈影响",
+      "severity": "medium"
+    },
+    {
+      "orderId": "BULK-7721",
+      "originalDue": "2025-12-24",
+      "newDue": "2025-12-25",
+      "delayHours": 24,
+      "note": "向 VIP 订单让位",
+      "severity": "high"
+    },
+    {
+      "orderId": "REG-5523",
+      "originalDue": "2025-12-23",
+      "newDue": "2025-12-23",
+      "delayHours": 0,
+      "note": "未受影响",
+      "severity": "low"
+    }
+  ],
+  "bottlenecks": [
+    {
+      "resource": "L2 缝纫组",
+      "utilization": 0.93,
+      "queueTime": 6.8,
+      "riskLevel": "high",
+      "topOrders": ["VIP-23019", "REG-4410", "BULK-7721"],
+      "action": "建议 L2 安排 2h 加班或转移 10% 工单至 L3 后道组"
+    },
+    {
+      "resource": "L4 整烫组",
+      "utilization": 0.78,
+      "queueTime": 4.2,
+      "riskLevel": "medium",
+      "topOrders": ["VIP-23019", "REG-9880"],
+      "action": "开启第二班次 1h，或外协支援 2 小时"
+    },
+    {
+      "resource": "QA 质检组",
+      "utilization": 0.66,
+      "queueTime": 2.5,
+      "riskLevel": "medium",
+      "topOrders": ["VIP-23105", "REG-5523"],
+      "action": "质检并行两道工序，减少等待 15%"
+    }
+  ],
+  "recommendations": [
+    "Route B + 缓冲 12% 使总完工时间缩短约 6%，准交率提升。",
+    "监控 L2 队列，必要时追加 2 小时加班或把 10% 工单分流至 L3。",
+    "对高价值 VIP 订单保持硬交期，普通订单可分批错峰。",
+    "在整烫组和质检组设置 1 小时弹性班次，削峰填谷。"
+  ],
+  "ganttData": [
+    { "id": "VIP-23019-L1", "orderId": "VIP-23019", "resource": "L1 缝纫组", "baselineStart": 2, "baselineEnd": 18, "start": 1, "end": 16, "isRush": true },
+    { "id": "VIP-23019-L4", "orderId": "VIP-23019", "resource": "L4 整烫组", "baselineStart": 22, "baselineEnd": 36, "start": 20, "end": 33, "isRush": true },
+    { "id": "VIP-23019-QA", "orderId": "VIP-23019", "resource": "QA 质检组", "baselineStart": 36, "baselineEnd": 44, "start": 34, "end": 42, "isRush": true },
+    { "id": "VIP-23019-PKG", "orderId": "VIP-23019", "resource": "L5 包装组", "baselineStart": 44, "baselineEnd": 56, "start": 41, "end": 54, "isRush": true },
+    { "id": "REG-4410-L2", "orderId": "REG-4410", "resource": "L2 缝纫组", "baselineStart": 8, "baselineEnd": 34, "start": 10, "end": 38, "isRush": false },
+    { "id": "REG-4410-L4", "orderId": "REG-4410", "resource": "L4 整烫组", "baselineStart": 38, "baselineEnd": 52, "start": 42, "end": 56, "isRush": false },
+    { "id": "REG-9880-L1", "orderId": "REG-9880", "resource": "L1 缝纫组", "baselineStart": 12, "baselineEnd": 30, "start": 14, "end": 33, "isRush": false },
+    { "id": "BULK-7721-L2", "orderId": "BULK-7721", "resource": "L2 缝纫组", "baselineStart": 28, "baselineEnd": 60, "start": 36, "end": 70, "isRush": false },
+    { "id": "BULK-7721-QA", "orderId": "BULK-7721", "resource": "QA 质检组", "baselineStart": 60, "baselineEnd": 70, "start": 68, "end": 78, "isRush": false },
+    { "id": "VIP-23105-L3", "orderId": "VIP-23105", "resource": "L3 后道组", "baselineStart": 18, "baselineEnd": 32, "start": 17, "end": 31, "isRush": true },
+    { "id": "VIP-23105-QA", "orderId": "VIP-23105", "resource": "QA 质检组", "baselineStart": 32, "baselineEnd": 40, "start": 31, "end": 38, "isRush": true },
+    { "id": "REG-5523-L5", "orderId": "REG-5523", "resource": "L5 包装组", "baselineStart": 30, "baselineEnd": 44, "start": 32, "end": 46, "isRush": false }
+  ],
+  "heatmapData": [
+    { "resource": "L1 缝纫组", "period": "12/15", "utilization": 0.55, "scenario": "baseline" },
+    { "resource": "L1 缝纫组", "period": "12/15", "utilization": 0.64, "scenario": "simulated" },
+    { "resource": "L1 缝纫组", "period": "12/16", "utilization": 0.58, "scenario": "baseline" },
+    { "resource": "L1 缝纫组", "period": "12/16", "utilization": 0.67, "scenario": "simulated" },
+    { "resource": "L1 缝纫组", "period": "12/17", "utilization": 0.52, "scenario": "baseline" },
+    { "resource": "L1 缝纫组", "period": "12/17", "utilization": 0.59, "scenario": "simulated" },
+    { "resource": "L1 缝纫组", "period": "12/18", "utilization": 0.5, "scenario": "baseline" },
+    { "resource": "L1 缝纫组", "period": "12/18", "utilization": 0.56, "scenario": "simulated" },
+
+    { "resource": "L2 缝纫组", "period": "12/15", "utilization": 0.78, "scenario": "baseline" },
+    { "resource": "L2 缝纫组", "period": "12/15", "utilization": 0.92, "scenario": "simulated" },
+    { "resource": "L2 缝纫组", "period": "12/16", "utilization": 0.82, "scenario": "baseline" },
+    { "resource": "L2 缝纫组", "period": "12/16", "utilization": 0.95, "scenario": "simulated" },
+    { "resource": "L2 缝纫组", "period": "12/17", "utilization": 0.76, "scenario": "baseline" },
+    { "resource": "L2 缝纫组", "period": "12/17", "utilization": 0.88, "scenario": "simulated" },
+    { "resource": "L2 缝纫组", "period": "12/18", "utilization": 0.74, "scenario": "baseline" },
+    { "resource": "L2 缝纫组", "period": "12/18", "utilization": 0.84, "scenario": "simulated" },
+
+    { "resource": "L3 后道组", "period": "12/15", "utilization": 0.5, "scenario": "baseline" },
+    { "resource": "L3 后道组", "period": "12/15", "utilization": 0.63, "scenario": "simulated" },
+    { "resource": "L3 后道组", "period": "12/16", "utilization": 0.54, "scenario": "baseline" },
+    { "resource": "L3 后道组", "period": "12/16", "utilization": 0.66, "scenario": "simulated" },
+    { "resource": "L3 后道组", "period": "12/17", "utilization": 0.49, "scenario": "baseline" },
+    { "resource": "L3 后道组", "period": "12/17", "utilization": 0.58, "scenario": "simulated" },
+    { "resource": "L3 后道组", "period": "12/18", "utilization": 0.47, "scenario": "baseline" },
+    { "resource": "L3 后道组", "period": "12/18", "utilization": 0.56, "scenario": "simulated" },
+
+    { "resource": "L4 整烫组", "period": "12/15", "utilization": 0.6, "scenario": "baseline" },
+    { "resource": "L4 整烫组", "period": "12/15", "utilization": 0.78, "scenario": "simulated" },
+    { "resource": "L4 整烫组", "period": "12/16", "utilization": 0.64, "scenario": "baseline" },
+    { "resource": "L4 整烫组", "period": "12/16", "utilization": 0.82, "scenario": "simulated" },
+    { "resource": "L4 整烫组", "period": "12/17", "utilization": 0.58, "scenario": "baseline" },
+    { "resource": "L4 整烫组", "period": "12/17", "utilization": 0.74, "scenario": "simulated" },
+    { "resource": "L4 整烫组", "period": "12/18", "utilization": 0.56, "scenario": "baseline" },
+    { "resource": "L4 整烫组", "period": "12/18", "utilization": 0.7, "scenario": "simulated" },
+
+    { "resource": "L5 包装组", "period": "12/15", "utilization": 0.42, "scenario": "baseline" },
+    { "resource": "L5 包装组", "period": "12/15", "utilization": 0.55, "scenario": "simulated" },
+    { "resource": "L5 包装组", "period": "12/16", "utilization": 0.46, "scenario": "baseline" },
+    { "resource": "L5 包装组", "period": "12/16", "utilization": 0.58, "scenario": "simulated" },
+    { "resource": "L5 包装组", "period": "12/17", "utilization": 0.4, "scenario": "baseline" },
+    { "resource": "L5 包装组", "period": "12/17", "utilization": 0.52, "scenario": "simulated" },
+    { "resource": "L5 包装组", "period": "12/18", "utilization": 0.38, "scenario": "baseline" },
+    { "resource": "L5 包装组", "period": "12/18", "utilization": 0.5, "scenario": "simulated" },
+
+    { "resource": "QA 质检组", "period": "12/15", "utilization": 0.55, "scenario": "baseline" },
+    { "resource": "QA 质检组", "period": "12/15", "utilization": 0.65, "scenario": "simulated" },
+    { "resource": "QA 质检组", "period": "12/16", "utilization": 0.57, "scenario": "baseline" },
+    { "resource": "QA 质检组", "period": "12/16", "utilization": 0.68, "scenario": "simulated" },
+    { "resource": "QA 质检组", "period": "12/17", "utilization": 0.52, "scenario": "baseline" },
+    { "resource": "QA 质检组", "period": "12/17", "utilization": 0.61, "scenario": "simulated" },
+    { "resource": "QA 质检组", "period": "12/18", "utilization": 0.5, "scenario": "baseline" },
+    { "resource": "QA 质检组", "period": "12/18", "utilization": 0.58, "scenario": "simulated" },
+
+    { "resource": "辅料/裁剪", "period": "12/15", "utilization": 0.3, "scenario": "baseline" },
+    { "resource": "辅料/裁剪", "period": "12/15", "utilization": 0.45, "scenario": "simulated" },
+    { "resource": "辅料/裁剪", "period": "12/16", "utilization": 0.32, "scenario": "baseline" },
+    { "resource": "辅料/裁剪", "period": "12/16", "utilization": 0.48, "scenario": "simulated" },
+    { "resource": "辅料/裁剪", "period": "12/17", "utilization": 0.28, "scenario": "baseline" },
+    { "resource": "辅料/裁剪", "period": "12/17", "utilization": 0.42, "scenario": "simulated" },
+    { "resource": "辅料/裁剪", "period": "12/18", "utilization": 0.26, "scenario": "baseline" },
+    { "resource": "辅料/裁剪", "period": "12/18", "utilization": 0.4, "scenario": "simulated" },
+
+    { "resource": "外协组", "period": "12/15", "utilization": 0.2, "scenario": "baseline" },
+    { "resource": "外协组", "period": "12/15", "utilization": 0.32, "scenario": "simulated" },
+    { "resource": "外协组", "period": "12/16", "utilization": 0.22, "scenario": "baseline" },
+    { "resource": "外协组", "period": "12/16", "utilization": 0.34, "scenario": "simulated" },
+    { "resource": "外协组", "period": "12/17", "utilization": 0.18, "scenario": "baseline" },
+    { "resource": "外协组", "period": "12/17", "utilization": 0.3, "scenario": "simulated" },
+    { "resource": "外协组", "period": "12/18", "utilization": 0.18, "scenario": "baseline" },
+    { "resource": "外协组", "period": "12/18", "utilization": 0.28, "scenario": "simulated" }
+  ],
+  "riskBoard": [
+    { "title": "准交率趋势", "value": "95%", "trend": 2.4, "status": "low", "description": "较基准提升 6pp" },
+    { "title": "延期订单", "value": "2 单", "trend": -1, "status": "medium", "description": "主要集中在 L2 缝纫组" },
+    { "title": "瓶颈健康度", "value": "0.64", "trend": 1.2, "status": "medium", "description": "L2/L4 负载偏高" },
+    { "title": "急单占比", "value": "18%", "trend": 3.1, "status": "high", "description": "急单比例增加，关注资源冲突" },
+    { "title": "产能冗余", "value": "8 h", "trend": 1.8, "status": "info", "description": "辅料/外协仍有弹性" }
+  ]
+}

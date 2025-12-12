@@ -1,0 +1,11 @@
+scenario,machine_id,utilization
+A,L1,0.478
+A,L2,0.479
+A,L3,0.335
+A,L4,0.32
+A,L5,0.296
+B,L1,0.478
+B,L2,0.479
+B,L3,0.335
+B,L4,0.32
+B,L5,0.296
